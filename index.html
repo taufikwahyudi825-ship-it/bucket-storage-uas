@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bucket Storage - Cloud Computing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sidebar Kiri -->
+  <aside class="sidebar">
+    <div class="brand">Bucket Storage</div>
+    <button class="btn btn-primary btn-create-bucket" onclick="createBucket()">Buat bucket</button>
+    <div class="bucket-list" id="bucketList"></div>
+    <div class="sidebar-footer" id="storageSummary">Total terpakai: 0 B di 0 bucket</div>
+  </aside>
+
+  <!-- Area Utama Kanan -->
+  <main class="main">
+    <div class="topbar">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div class="actions">
+        <input type="text" class="search-input" id="searchInput" placeholder="Cari nama..." oninput="renderContent()" />
+        <button class="btn btn-outline" onclick="createFolder()">Folder baru</button>
+        <button class="btn btn-primary" onclick="triggerUpload()">Unggah file</button>
+        <button class="btn btn-danger" onclick="deleteCurrentBucket()">Hapus bucket</button>
+        <input type="file" id="fileInput" multiple style="display:none" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="handleFileSelect(event)" />
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      Seret file ke sini untuk mengunggah ke <strong id="dropTargetLabel">bucket-akademik/</strong>
+    </div>
+
+    <div class="content-box" id="contentBox"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
